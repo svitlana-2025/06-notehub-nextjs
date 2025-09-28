@@ -4,32 +4,27 @@ import { deleteNote } from "@/lib/api";
 import Link from "next/link";
 import css from "./NoteList.module.css";
 
-// Пропсы: onDeleted — чтобы родительский компонент мог показать уведомление (toast)
 interface NoteListProps {
     notes: Note[];
-    onDeleted?: (note: Note) => void; // сообщить о успехе
+    onDeleted?: (note: Note) => void;
 }
 
-/**
- * Список заметок с интегрированным удалением через TanStack Query.
- * Добавлена ссылка для перехода на страницу с деталями заметки.
- */
+
 const NoteList = ({ notes, onDeleted }: NoteListProps) => {
     const queryClient = useQueryClient();
 
     const deleteMutation = useMutation({
         mutationFn: deleteNote,
         onSuccess: (data) => {
-            // Инвалидируем (обновляем) список заметок после удаления
             queryClient.invalidateQueries({ queryKey: ["notes"] });
-            // Сообщаем родительскому компоненту об успехе (для toast)
+            
             onDeleted?.(data);
         },
     });
 
     return (
         <ul className={css.list}>
-            {/* Используем уникальный ключ `id` с бэкенда */}
+            {/* Використовуємо унікальний ключ `id` з бэкенда */}
             {notes.map(({ id, title, content, tag }) => (
                 <li key={id} className={css.listItem}>
                     <div>

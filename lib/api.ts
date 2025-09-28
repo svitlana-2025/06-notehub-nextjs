@@ -61,7 +61,7 @@ export const deleteNote = async (noteId: string): Promise<Note> => {
     return response.data;
 };
 
-// Новая функция для получения одной заметки
+
 export const fetchNoteById = async (noteId: string): Promise<Note> => {
     const response = await apiClient.get<Note>(`/notes/${noteId}`);
     return response.data;

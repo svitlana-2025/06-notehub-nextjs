@@ -12,7 +12,6 @@ import type { Note, NoteTag } from "@/types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createNote, type NewNotePayload } from "@/lib/api";
 
-// Схема валидации для полей формы
 const validationSchema = Yup.object({
     title: Yup.string()
         .min(3, "Title must be at least 3 characters")
@@ -27,34 +26,29 @@ const validationSchema = Yup.object({
         .required("Tag is required"),
 });
 
-// Начальные значения для полей формы
+
 const initialValues: NewNotePayload = {
     title: "",
     content: "",
     tag: "Todo",
 };
 
-// Определяем типы для пропсов компонента
+
 interface NoteFormProps {
     onCancel: () => void;
-    onCreated?: (note: Note) => void; // Функция для показа toast после создания
+    onCreated?: (note: Note) => void;
 }
 
-/**
- * Форма для создания новой заметки с использованием Formik для управления состоянием
- * и Yup для валидации. Интегрирована с TanStack Query для отправки данных на сервер.
- */
+
 const NoteForm = ({ onCancel, onCreated }: NoteFormProps) => {
     const queryClient = useQueryClient();
 
     const createMutation = useMutation({
         mutationFn: createNote,
         onSuccess: (data) => {
-            // При успехе: инвалидируем кеш заметок, чтобы список обновился,
-            // и закрываем модальное окно.
+        
             queryClient.invalidateQueries({ queryKey: ["notes"] });
             onCancel();
-            // Вызываем колбэк для отображения уведомления
             onCreated?.(data);
         },
     });
